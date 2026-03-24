@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: flask-app-alerts
+  namespace: default
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: flask-app
+      rules:
+        - alert: FlaskAppDown
+          expr: absent(kube_pod_status_ready{namespace="default", pod=~"flask-app.*", condition="true"})
+          for: 30s
+          labels:
+            severity: critical
+          annotations:
+            summary: "Flask app is down!"
+            description: "No flask-app pods are ready in the default namespace."

@@ -346,7 +346,6 @@ kubectl get rs
 # flask-app-58f559bd8   2         2         2       36m
 ```
 
-> **[INSERT SCREENSHOT: kubectl get deployments and kubectl get rs]**
 
 ### Step 2: Test Self-Healing
 
@@ -359,7 +358,6 @@ kubectl get pods -w
 
 Kubernetes immediately detected the missing pod and created a replacement to maintain the desired replica count of 2.
 
-> **[INSERT SCREENSHOT: Pod deletion and automatic recreation]**
 
 ### Step 3: Scale Up
 
@@ -370,7 +368,6 @@ kubectl get pods
 
 The deployment scaled to 4 replicas successfully.
 
-> **[INSERT SCREENSHOT: 4 Flask pods running after scale up]**
 
 ### Step 4: Scale Down
 
@@ -380,8 +377,6 @@ kubectl get pods
 ```
 
 The deployment scaled back down to 2 replicas. Extra pods were terminated gracefully.
-
-> **[INSERT SCREENSHOT: 2 Flask pods running after scale down]**
 
 ---
 
